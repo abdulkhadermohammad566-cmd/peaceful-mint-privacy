@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Peaceful Mint</title>
+    <style>
+        :root {
+            --primary-color: #563477;
+            --secondary-color: #B38A32;
+            --bg-color: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --text-color: #2D3748;
+            --text-muted: #4A5568;
+            --border-color: #E2E8F0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(86, 52, 119, 0.08);
+            border: 1px solid var(--border-color);
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .meta {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        .meta strong {
+            color: var(--primary-color);
+        }
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p, li {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        ul {
+            margin-top: 5px;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 30px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                border: none;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy for Peaceful Mint</h1>
+        <div class="meta">
+            <strong>Effective Date:</strong> December 25, 2026 (provisional publication date)<br>
+            <strong>Developer Contact:</strong> <a href="mailto:peacefulmint.app@gmail.com">peacefulmint.app@gmail.com</a>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>Welcome to <strong>Peaceful Mint</strong> ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how Peaceful Mint handles your data when you use our Android application.</p>
+        <p>Peaceful Mint is built on a <strong>local-first privacy architecture</strong>. Peaceful Mint is designed to keep your personal wellness records, journal reflections, and local audio classification data stored locally on your device rather than sending them to a developer-operated server. However, certain device-level system services (such as voice dictation) interact with Android system components as described below.</p>
+
+        <hr>
+
+        <h2>1. Information Stored Locally on Your Device</h2>
+        <p>Peaceful Mint operates primarily on your device. The following information is created by you and stored exclusively in private, secure app storage:</p>
+        <ul>
+            <li><strong>Journal Entries:</strong> Your personal reflections, dates, and emotional tags, stored in the local SQLite database (<code>journal_database</code>).</li>
+            <li><strong>Sleep & Wellness Records:</strong> Sleep session durations, ambient sound summary statistics, water intake logs, and bedtime preferences, stored in the local SQLite database (<code>sleep_database</code>).</li>
+            <li><strong>App Preferences:</strong> Your chosen display name, avatar, preferred accent color, and language selection (English or Japanese), stored locally via Android SharedPreferences / DataStore.</li>
+            <li><strong>Manual Backups:</strong> If you choose to manually export a backup file (<code>.mint</code>), it is password-protected and encrypted using AES/GCM/NoPadding (derived via PBKDF2WithHmacSHA256) and saved directly to the device storage or destination chosen by you.</li>
+        </ul>
+
+        <hr>
+
+        <h2>2. Permissions and Microphone Usage</h2>
+        <p>Peaceful Mint requests only the minimum permissions necessary to deliver core features. The microphone (<code>RECORD_AUDIO</code>) is used across two distinct features with different handling:</p>
+
+        <h3>A. Sleep Ambient Monitoring</h3>
+        <ul>
+            <li>Microphone is accessed only when the user actively starts monitoring.</li>
+            <li>Audio processing occurs locally on the device.</li>
+            <li>Raw sleep-monitoring audio is not intentionally saved or uploaded by the app, according to the verified implementation (audio chunks are processed in temporary memory by the local TensorFlow Lite model <code>yamnet.tflite</code> and immediately discarded).</li>
+        </ul>
+
+        <h3>B. Journal Voice Input</h3>
+        <ul>
+            <li>Microphone is accessed when the user initiates voice dictation.</li>
+            <li>The app prefers Android on-device speech recognition where available.</li>
+            <li>When unavailable, Android's system speech recognition service may be used.</li>
+            <li>Depending on the device, recognition provider, and system settings, voice audio may be processed externally by the selected speech-recognition service.</li>
+            <li>Peaceful Mint does not itself operate that external recognition service or control its data-handling practices.</li>
+        </ul>
+
+        <p><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used locally on your device via Android AlarmManager and notification services to deliver opt-in bedtime reminders and wellness nudges.</p>
+
+        <hr>
+
+        <h2>3. Data Collection, Transmission, and Third-Party SDKs</h2>
+        <ul>
+            <li><strong>No Developer Servers:</strong> We do not operate remote cloud servers, online user accounts, or cloud databases for storing your personal wellness records.</li>
+            <li><strong>Analytics & Telemetry:</strong> Peaceful Mint contains <strong>no third-party advertising SDKs, analytics trackers, or telemetry tools</strong>.</li>
+            <li><strong>Local Audio Classification:</strong> Sleep ambient sound classification utilizes an embedded TensorFlow Lite machine learning model (<code>yamnet.tflite</code>) running locally on-device.</li>
+            <li><strong>Internet Permission & System Services:</strong> Peaceful Mint does <strong>not</strong> declare the <code>INTERNET</code> permission in its AndroidManifest.xml and is designed to process core wellness data locally. Note that the absence of the <code>INTERNET</code> permission does not guarantee that external Android system services (such as system-level speech recognition used for Journal voice input) never process audio through system-provided speech providers. (Additionally, if you choose to export a manual backup file via Android's system storage provider, the file is handled by your device's selected storage destination or sharing app).</li>
+        </ul>
+
+        <hr>
+
+        <h2>4. Data Security and Encryption</h2>
+        <ul>
+            <li><strong>Database Protection:</strong> Peaceful Mint utilizes SQLite databases secured via SQLCipher and Android Keystore integration (<code>DatabaseEncryptionHelper</code>, <code>CryptoManager</code>), ensuring your local journal and sleep records are encrypted at rest on your device.</li>
+            <li><strong>Device Security:</strong> Because data resides locally on your hardware, the security of your information is also tied to your device’s lock screen PIN, password, or biometrics.</li>
+        </ul>
+
+        <hr>
+
+        <h2>5. Data Retention and Your Rights (Data Deletion)</h2>
+        <ul>
+            <li><strong>Retention:</strong> Your data remains on your device for as long as you keep Peaceful Mint installed.</li>
+            <li><strong>Data Deletion:</strong> You have complete control over your data:
+                <ul>
+                    <li>You can delete individual journal entries directly within the app (<code>JournalViewModel</code>).</li>
+                    <li>You can permanently delete all app data and databases at any time by clearing the app's storage in your Android system settings or by uninstalling Peaceful Mint.</li>
+                    <li>If you choose to initiate a manual backup export (<code>.mint</code>), the destination and storage of that exported file are chosen by you, and you are responsible for deleting any exported copies stored outside app-private storage.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <hr>
+
+        <h2>6. Children’s Privacy</h2>
+        <p>Peaceful Mint is a general audience mindfulness and wellness application and is not specifically directed at children under the age of 13. We do not knowingly collect personal information from children.</p>
+
+        <hr>
+
+        <h2>7. Changes to This Privacy Policy</h2>
+        <p>We may update this Privacy Policy from time to time. When we make changes, we will revise the Effective Date and publish the updated policy.</p>
+
+        <hr>
+
+        <h2>8. Contact Us</h2>
+        <p>If you have any questions or concerns about this Privacy Policy or our local-first privacy practices, please contact us at:</p>
+        <p><strong>Email:</strong> <a href="mailto:peacefulmint.app@gmail.com">peacefulmint.app@gmail.com</a></p>
+
+        <div class="footer">
+            &copy; 2026 Peaceful Mint. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
